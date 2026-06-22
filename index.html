@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobHub</title> <!--This will be the title that will appear on the webpage-->
+    <link rel="stylesheet" href="style.css"> <!--This is done to link th ecss file to make everything look pretty and aesthetic-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <!--Give access to icons for the Footer(social medias icons)-->
+</head>
+<body>
+    <!-- Header part(top  bar) which will stay sfixed when scrolling is done -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">JobHub</div> <!--Name of comapany-->
+            <ul class="nav-menu" id="navMenu"> <!--Navigation menu which will help tp be able to select different sections of the page-->
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#jobs">Featured Jobs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button id="darkModeToggle" class="dark-mode-btn"> <!--Additional feature added/Dark mode-->
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <div class="hamburger" id="hamburger"> <!--Will appear on Handheld devices as a Three horizontals lines icon-->
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+    <!-- main area at the top of the homepage(below navigation bar) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Career Match</h1> <!--Added to make endusers see a message-->
+            <p class="subtitle">
+                Search, Apply, Succeed
+            </p>
+            <div class="search-box"> <!--Search Bar.This will allow the user to send for the job they want-->
+                <input type="text" id="jobSearch" placeholder="Search jobs, companies, skills...">
+                <button id="searchBtn"> <!--Button that after being clicked will do the necessary process-->
+                    Search
+                </button>
+            </div>
+        </div>
+        <div class="hero-image"> <!--Picture added on the right side of the Homepage-->
+            <img src="jobs.jpg" alt="Job Recruitment">
+        </div>
+    </section>
+    <!-- Services Page section, explains what JOBHUB offers-->
+    <section id="services" class="section services-section">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="service-card">
+                <h3>
+                    RECRUITMENT SOLUTIONS
+                    FOR EMPLOYERS
+                </h3>
+                <p>
+                    Finding and shortlisting suitable candidates for open roles.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>
+                    JOB SEARCH SUPPORT
+                    FOR CANDIDATES
+                </h3>
+                <p>
+                    Helping job seekers discover and apply for vacancies.
+                </p>
+            </div>
+            <div class="service-card">
+                <h3>
+                    CAREER ASSISTANCE
+                    AND GUIDANCE
+                </h3>
+                <p>
+                    CV writing, interview preparation, and career advice.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Jobs Page, jobs that are available and can be seen -->
+    <section id="jobs" class="featured-jobs section">
+        <h2 class="section-title">Featured Jobs</h2>
+        <div class="category-tags"> <!--Creating a Category options for user to select what type of job they want-->
+            <span class="tag active" onclick="filterCategory('all', this)">
+                All Jobs
+            </span>
+            <span class="tag" onclick="filterCategory('Information Technology', this)">
+                Information Technology
+            </span>
+            <span class="tag" onclick="filterCategory('Accounting', this)">
+                Accounting
+            </span>
+            <span class="tag" onclick="filterCategory('Marketing', this)">
+                Marketing
+            </span>
+            <span class="tag" onclick="filterCategory('Healthcare', this)">
+                Healthcare
+            </span>
+        </div>
+        <div id="resultsCount" class="results-count">
+            Loading jobs...
+        </div>
+        <div id="jobsContainer" class="jobs-grid">
+            <!-- Jobs loaded from JavaScript -->
+        </div>
+    </section>
+    <!-- Contact Us Page, helps the user to get in touch with the compamny JOBHUB -->
+    <section id="contact" class="contact-section">
+        <div class="contact-header">
+            <h2>CONTACT US</h2>
+            <p> <!--Small introduction(fake and nonexistant email)-->
+                Have a question or need help? Reach out to us at
+                [vidhim@gmail.com] or use the form below.
+                We'll get back to you within 24 hours.
+            </p>
+        </div>
+        <form class="contact-form" id="contact-form"> <!--Contact Form to be filled by user-->
+            <div class="input-box">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-box">
+                <input type="tel" name="mobile" placeholder="Mobile Number" required>
+                <input type="text" name="subject" placeholder="Subject" required>
+            </div>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <input type="hidden" name="time" id="current-time">
+            <div class="form-btn">
+                <button type="submit" class="contact-btn">
+                    SUBMIT HERE
+                </button>
+            </div>
+        </form>
+        <div id="thank-you-message" style="display:none;"> <!--After filling out the form and successfully sending the message, this will be shown on the page-->
+            <h3>Thank You!</h3>
+            <p>
+                Your message has been received.
+                We'll get back to you shortly :)
+            </p>
+        </div>
+    </section>
+    <!-- Footer Page -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h2 class="footer-logo">JobHub</h2>
+                <h4>Call Us</h4>
+                <p>+230 1234567</p>
+                <p>
+                    54 Avenue Route Bassin<br>
+                    72501, La Louise<br>
+                    Mauritius
+                </p>
+            </div>
+            <div class="footer-column"> <!--Can quickly access to the navigation-->
+                <h4>Navigation</h4>
+                <ul class="footer-nav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#jobs">Featured Jobs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Social Media</h4>
+                <div class="social-links">
+                    <a href="#">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        Facebook
+                    </a>
+                    <a href="#">
+                        <i class="fa-brands fa-instagram"></i>
+                        Instagram
+                    </a>
+                    <a href="#">
+                        <i class="fa-brands fa-x-twitter"></i>
+                        X (Twitter)
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 JobHub. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <!-- will link to the JavaScript file to make interactivity -->
+    <script src="script.js"></script>
+</body>
+</html>
